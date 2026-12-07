@@ -23,8 +23,17 @@ jobs:
           node-version-file: .nvmrc
           cache: yarn
 
+      - name: Install Yarn Classic
+        run: npm install --global yarn@1.22.22 --ignore-scripts
+
       - name: Install dependencies
         run: yarn install --frozen-lockfile --ignore-scripts
 
       - name: Run tests
         run: yarn test
+
+      - name: Audit runtime dependencies
+        run: yarn audit --groups dependencies
+
+      - name: Verify release artifact
+        run: yarn package && yarn check:vsix

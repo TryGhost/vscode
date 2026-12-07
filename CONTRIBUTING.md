@@ -42,17 +42,54 @@
  * [Publish your extension](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) on the VSCode extension marketplace.
  * Automate builds by setting up [Continuous Integration](https://code.visualstudio.com/api/working-with-extensions/continuous-integration).
 
-## Publish to Open VSX
+## Releases
 
-Publishing to Open VSX makes the extension available in VSCodium, Cursor, and other editors that rely on the Open VSX registry.
+The `Release` workflow runs every Monday at 15:00 UTC, matching `TryGhost/ghst`.
+New commits on `main` produce a patch release when all authors are Renovate,
+or a minor release otherwise. The manual workflow can select a patch or minor bump.
+Weeks without changes do not create a new version.
 
-One-time maintainer setup:
+The workflow installs from the frozen Yarn lockfile, runs tests and a runtime
+security audit, and builds and checks one VSIX. Because esbuild bundles runtime
+dependencies into `out/extension.js`, the VSIX excludes redundant `node_modules`.
+Both VS Code Marketplace and Open VSX receive that same tested file.
+CI also packages and checks the extension on every pull request.
 
-1. Create an Open VSX personal access token.
-2. Create or claim the `TryGhost` namespace on Open VSX so the published extension keeps the same `TryGhost.ghost` identifier.
-3. Add the token to this repository as a GitHub Actions secret named `OVSX_PAT`.
+The release commit and tag are pushed atomically before either registry is updated.
+A concurrent update to `main` rejects that push before publication; rerun the workflow.
+Existing registry versions are skipped, so rerunning a failed job safely completes a
+partial publication. On unchanged weeks, the workflow retries the latest tag in both
+registries without bumping it. To retry an older automated release after `main` has
+advanced, run `Release` from `main` and enter its tag, such as `v1.6.0`.
+Version tags must match their manifest and belong to `main`'s history.
+Pushing a new version tag also publishes that tagged version.
 
-Release flow:
+### One-time maintainer setup
 
-1. Push a version tag such as `v1.5.2`, or run the `Publish Open VSX` workflow manually.
-2. The workflow installs dependencies with Yarn, runs `yarn test`, verifies the token against the `TryGhost` namespace, and then publishes with `ovsx publish --yarn`.
+For VS Code Marketplace, configure [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)
+under the existing `TryGhost` publisher:
+
+- Repository owner: `TryGhost`
+- Repository: `vscode`
+- Workflow: `release.yml`
+- Environment: leave empty (this workflow does not use a GitHub environment)
+
+The workflow uses `vsce publish --oidc`; no Marketplace PAT is needed.
+For Open VSX, retain the `OVSX_PAT` repository secret with publishing access to
+the `TryGhost` namespace. Both registry permissions must be configured for a complete release.
+GitHub Actions must also be allowed to push release commits and tags to `main`;
+if branch rules prohibit this, configure the repository's release automation identity
+before enabling scheduled publication. The workflow does not bypass branch rules.
+
+To validate an artifact locally without publishing:
+
+```sh
+yarn install --frozen-lockfile
+yarn test
+yarn audit --groups dependencies
+yarn package
+yarn check:vsix
+```
+
+Packaging checks require `unzip` (available on macOS and GitHub's Ubuntu runners).
+Publishing tools are pinned in `package.json` and `yarn.lock`.
