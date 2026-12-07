@@ -70,18 +70,22 @@
 		"esbuild-base": "rimraf out && esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
 		"build": "npm run -S esbuild-base -- --sourcemap",
 		"watch": "npm run -S esbuild-base -- --sourcemap --watch",
-		"fmt": "oxfmt --write \"src/**/*.ts\"",
-		"fmt:check": "oxfmt --check \"src/**/*.ts\"",
-		"lint": "oxlint --fix src",
-		"test": "oxlint src && tsc --noEmit"
+		"fmt": "oxfmt --write \"src/**/*.ts\" \"scripts/**/*.mjs\"",
+		"fmt:check": "oxfmt --check \"src/**/*.ts\" \"scripts/**/*.mjs\"",
+		"lint": "oxlint --fix src scripts",
+		"test": "oxlint src scripts && tsc --noEmit && node --test scripts/*.test.mjs",
+		"package": "vsce package --no-dependencies --out ghost.vsix",
+		"check:vsix": "node scripts/check-vsix.mjs"
 	},
 	"devDependencies": {
 		"@types/mocha": "^10.0.6",
 		"@types/node": "26.x",
 		"@types/vscode": "^1.87.0",
+		"@vscode/vsce": "4.1.1",
 		"esbuild": "^0.28.0",
-		"oxlint": "^1.87.0",
+		"ovsx": "1.4.0",
 		"oxfmt": "^0.81.0",
+		"oxlint": "^1.87.0",
 		"rimraf": "^6.0.0",
 		"typescript": "^7.0.0"
 	},
