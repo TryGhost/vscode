@@ -64,23 +64,6 @@ advanced, run `Release` from `main` and enter its tag, such as `v1.6.0`.
 Version tags must match their manifest and belong to `main`'s history.
 Pushing a new version tag also publishes that tagged version.
 
-### One-time maintainer setup
-
-For VS Code Marketplace, configure [Trusted Publishing](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)
-under the existing `TryGhost` publisher:
-
-- Repository owner: `TryGhost`
-- Repository: `vscode`
-- Workflow: `release.yml`
-- Environment: leave empty (this workflow does not use a GitHub environment)
-
-The workflow uses `vsce publish --oidc`; no Marketplace PAT is needed.
-For Open VSX, retain the `OVSX_PAT` repository secret with publishing access to
-the `TryGhost` namespace. Both registry permissions must be configured for a complete release.
-GitHub Actions must also be allowed to push release commits and tags to `main`;
-if branch rules prohibit this, configure the repository's release automation identity
-before enabling scheduled publication. The workflow does not bypass branch rules.
-
 To validate an artifact locally without publishing:
 
 ```sh
