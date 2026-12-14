@@ -9,3 +9,8 @@ vsc-extension-quickstart.md
 **/.eslintrc.json
 **/*.map
 **/*.ts
+.github/**
+scripts/**
+node_modules/**
+yarn.lock
+CONTRIBUTING.md
