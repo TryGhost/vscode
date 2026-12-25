@@ -58,7 +58,7 @@ export const functionalDefinitions: HelperSchema[] = [
     name: 'has',
     snippet: '{{#has ${1|tag,slug,number,any,all|}="$2"}}\n\t$0\n{{/has}}',
     type: HelperTypes['functional'],
-    usage: '{#has tag="value1,value2" author="value"}}',
+    usage: '{{#has tag="value1,value2" author="value"}}',
     definition:
       '`{{#has}}` is like `{{#if}}` but with the ability to do more than test a boolean. It allows theme developers to ask questions about the current context and provide more flexibility for creating different layouts.',
     example: `{{#has slug="welcome" tag="getting started"}}
@@ -142,7 +142,7 @@ export const functionalDefinitions: HelperSchema[] = [
     snippet: '{{#unless $1}}\n\t$0\n{{/unless}}',
     usage: '{{#unless featured}}{{/unless}}',
     definition:
-      '`{`{#unless}}` is essentially the opposite of `{{#if}}`. If you want to test a negative conditional only: if you only need the `{{else}}` part of an `{{#if}}` statement, then `{{#unless}}` is what you need.',
+      '`{{#unless}}` is essentially the opposite of `{{#if}}`. If you want to test a negative conditional only: if you only need the `{{else}}` part of an `{{#if}}` statement, then `{{#unless}}` is what you need.',
     example: `{{#unless featured}}
   {{!...do something...}}
 {{/unless}}`,

@@ -52,7 +52,7 @@ export const contexts: HelperSchema[] = [
     snippet: null,
     usage: '{{#author}}...{{/author}}',
     definition:
-      'Authors in Ghost each get their own page which outputs a list of posts that were published by that author. You’re in the author context when viewing the page thats lists all posts written by that user, as well as subsequent pages of posts. The author context is only set on the list of posts, and not on the individual post itself.',
+      'Authors in Ghost each get their own page which outputs a list of posts that were published by that author. You’re in the author context when viewing the page that lists all posts written by that user, as well as subsequent pages of posts. The author context is only set on the list of posts, and not on the individual post itself.',
     example: `{{#author}}
 <h1>{{name}}</h1>
 {{/author}}`,
@@ -67,7 +67,7 @@ export const contexts: HelperSchema[] = [
     snippet: null,
     usage: '{{#tag}}...{{/tag}}',
     definition:
-      'Tags in Ghost each get their own tag archive which lists all posts associated with the tag. You’re in the tag context when viewing the page thats lists all posts with that tag, as well as subsequent pages of posts. The tag context is not set on posts or pages with tags, only on the list of posts for that tag.',
+      'Tags in Ghost each get their own tag archive which lists all posts associated with the tag. You’re in the tag context when viewing the page that lists all posts with that tag, as well as subsequent pages of posts. The tag context is not set on posts or pages with tags, only on the list of posts for that tag.',
     example: `{{#tag}}
 <h1>{{name}}</h1>
 {{/tag}}`,
