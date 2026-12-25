@@ -63,7 +63,7 @@ export const helperVariables: HelperSchema[] = [
     type: HelperTypes['variable'],
     snippet: null,
     usage: '@last',
-    definition: 'true if this is the last interation of the collection',
+    definition: 'true if this is the last iteration of the collection',
     example: `{{#foreach posts}}
     {{#if @last}}
         <div>Last post</div>
