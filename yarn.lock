@@ -1675,10 +1675,10 @@ open@^11.0.0:
     powershell-utils "^0.2.1"
     wsl-utils "^1.0.0"
 
-ovsx@1.5.0:
-  version "1.5.0"
-  resolved "https://registry.yarnpkg.com/ovsx/-/ovsx-1.5.0.tgz#2bdce389ab629958b6b9544fb7ed470c0a9dcdef"
-  integrity sha512-ohEnUIrsZEGpbGs3yCIKo8ltMDOLZNy+P8SOV+g4IZzpBFojm1xA3X/TMnNb/sYULOLXFraYSTY2nflat0fgmQ==
+ovsx@1.5.1:
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/ovsx/-/ovsx-1.5.1.tgz#86955ce0f4a0c2860c79ec3f00edfa4794d0324d"
+  integrity sha512-AD4h1RFUbP010jzSIummc5m+ObXpyEzVrjduzG2pheAMPE9CwsWc6dF/MkoQCzlXt0Lgp5qQbXtMka36OFtWFg==
   dependencies:
     "@inquirer/prompts" "^7.10.1"
     "@vscode/vsce" "^4.0.0"
